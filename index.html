@@ -35,12 +35,48 @@
 
         .container { max-width: 1000px; margin: 0 auto; padding: 0 15px; }
 
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalZoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeBackdrop {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes shimmerBrillo {
+            0% { left: -75%; }
+            45%, 100% { left: 135%; }
+        }
+
+        @keyframes pulsoSuaveCTA {
+            0%, 100% { box-shadow: 0 4px 12px rgba(28, 97, 37, 0.25); }
+            50% { box-shadow: 0 6px 22px rgba(28, 97, 37, 0.5); }
+        }
+
         .pantalla {
             display: none;
             flex-direction: column;
             min-height: 100vh;
             padding: 1rem;
-            transition: all 0.4s ease;
             opacity: 0;
             position: absolute;
             width: 100%;
@@ -48,7 +84,43 @@
             left: 0;
         }
 
-        .pantalla.activa { display: flex; opacity: 1; position: relative; }
+        .pantalla.activa {
+            display: flex;
+            opacity: 1;
+            position: relative;
+            animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Entrada escalonada (stagger) para tarjetas de menú y platos */
+        .pantalla.activa .menu-btn-img,
+        .pantalla.activa .plato-item {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .pantalla.activa .menu-btn-img.animacion-lista,
+        .pantalla.activa .plato-item.animacion-lista {
+            animation: none;
+        }
+        .pantalla.activa .menu-btn-img:nth-child(1),
+        .pantalla.activa .plato-item:nth-child(1) { animation-delay: 0.04s; }
+        .pantalla.activa .menu-btn-img:nth-child(2),
+        .pantalla.activa .plato-item:nth-child(2) { animation-delay: 0.08s; }
+        .pantalla.activa .menu-btn-img:nth-child(3),
+        .pantalla.activa .plato-item:nth-child(3) { animation-delay: 0.12s; }
+        .pantalla.activa .menu-btn-img:nth-child(4),
+        .pantalla.activa .plato-item:nth-child(4) { animation-delay: 0.16s; }
+        .pantalla.activa .menu-btn-img:nth-child(5),
+        .pantalla.activa .plato-item:nth-child(5) { animation-delay: 0.20s; }
+        .pantalla.activa .menu-btn-img:nth-child(6),
+        .pantalla.activa .plato-item:nth-child(6) { animation-delay: 0.24s; }
+        .pantalla.activa .menu-btn-img:nth-child(7),
+        .pantalla.activa .plato-item:nth-child(7) { animation-delay: 0.28s; }
+        .pantalla.activa .menu-btn-img:nth-child(8),
+        .pantalla.activa .plato-item:nth-child(8) { animation-delay: 0.32s; }
+        .pantalla.activa .menu-btn-img:nth-child(9),
+        .pantalla.activa .plato-item:nth-child(9) { animation-delay: 0.36s; }
+        .pantalla.activa .menu-btn-img:nth-child(10),
+        .pantalla.activa .plato-item:nth-child(10) { animation-delay: 0.40s; }
+        .pantalla.activa .plato-item:nth-child(n+11) { animation-delay: 0.44s; }
 
         .header {
             width: 100%;
@@ -84,6 +156,29 @@
 
         .btn:hover { background: var(--ROJO); }
         .btn-regresar { background: var(--AMARILLO); color: var(--NEGRO); margin-top: 1.5rem; }
+
+        .btn-ver-carta {
+            position: relative;
+            overflow: hidden;
+            animation: pulsoSuaveCTA 2.8s ease-in-out infinite;
+        }
+        .btn-ver-carta::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.38) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            animation: shimmerBrillo 3.2s ease-in-out infinite;
+            pointer-events: none;
+        }
 
         .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; width: 100%; margin: 0 auto 1.5rem; }
 
@@ -152,12 +247,12 @@
         
         .platos-inicio { width: 100%; max-width: 600px; margin: 1.5rem auto; border-radius: 10px; overflow: hidden; box-shadow: var(--sombra); border: 3px solid var(--AMARILLO); }
         .platos-inicio img { width: 100%; height: auto; display: block; }
-        .btn-agregar { background-color: var(--VERDE); color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; margin-top: 0.5rem; font-size: 0.9rem; }
+        .btn-agregar { background-color: var(--VERDE); color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; margin-top: 0.5rem; font-size: 0.9rem; transition: all 0.2s ease; }
         .btn-agregar:hover { background-color: var(--ROJO); }
 
         /* ========== MODALES Y CARRITO ========== */
-        .carrito-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); z-index: 20000 !important; overflow-y: auto; }
-        .carrito-contenido { max-width: 800px; width: 95%; margin: 2rem auto; padding: 2.5rem; border-radius: 20px; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); box-shadow: 0 20px 60px rgba(28, 97, 37, 0.15); position: relative; border: 1px solid rgba(28, 97, 37, 0.1); animation: slideIn 0.4s ease-out; }
+        .carrito-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); z-index: 20000 !important; overflow-y: auto; animation: fadeBackdrop 0.25s ease forwards; }
+        .carrito-contenido { max-width: 800px; width: 95%; margin: 2rem auto; padding: 2.5rem; border-radius: 20px; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); box-shadow: 0 20px 60px rgba(28, 97, 37, 0.15); position: relative; border: 1px solid rgba(28, 97, 37, 0.1); animation: modalZoomIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .carrito-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--VERDE); }
         .carrito-header h2 { margin: 0; color: var(--VERDE); font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; }
         .cerrar-carrito { font-size: 2rem; cursor: pointer; color: var(--ROJO); background: none; border: none; padding: 0.5rem; transition: transform 0.3s; }
@@ -203,8 +298,6 @@
         .sugerencia-precio { color: var(--VERDE); font-weight: 600; font-size: 0.9rem; }
         .sugerencias-nota { font-size: 0.85rem; color: #666; font-style: italic; text-align: center; padding-top: 1rem; border-top: 1px dashed #ccc; }
 
-        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
         .formulario-pedido { margin-top: 2rem; }
         .form-group { margin-bottom: 1rem; }
         .form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: var(--VERDE); }
@@ -220,8 +313,8 @@
         .campo-pago { display: none; }
         .campo-pago.mostrar { display: block; }
 
-        .modal-personalizacion { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); z-index: 20000 !important; align-items: center; justify-content: center; }
-        .modal-personalizacion-contenido { background-color: white; padding: 2rem; border-radius: 15px; max-width: 500px; width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative; }
+        .modal-personalizacion { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); z-index: 20000 !important; align-items: center; justify-content: center; animation: fadeBackdrop 0.25s ease forwards; }
+        .modal-personalizacion-contenido { background-color: white; padding: 2rem; border-radius: 15px; max-width: 500px; width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative; animation: modalZoomIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .modal-personalizacion-titulo { color: var(--VERDE); text-align: center; margin-bottom: 1.5rem; font-family: 'Playfair Display', serif; font-size: 1.5rem; }
         .categoria-titulo { font-weight: bold; color: var(--VERDE); margin: 15px 0 8px 0; text-align: left; font-size: 0.95rem; border-bottom: 1px solid #eee; padding-bottom: 5px; }
         .opciones-personalizacion { display: flex; flex-direction: column; gap: 5px; margin-bottom: 1.5rem; }
@@ -232,12 +325,40 @@
         .campo-especificaciones label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--VERDE); }
         .campo-especificaciones textarea { width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 10px; font-family: 'Poppins', sans-serif; resize: vertical; min-height: 80px; }
         .botones-modal-personalizacion { display: flex; gap: 10px; }
-        .btn-cancelar-personalizacion { background: #ccc; color: #333; flex: 1; padding: 0.8rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; }
-        .btn-confirmar-personalizacion { background: var(--VERDE); color: white; flex: 2; padding: 0.8rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; }
+        .btn-cancelar-personalizacion { background: #ccc; color: #333; flex: 1; padding: 0.8rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; transition: all 0.2s ease; }
+        .btn-confirmar-personalizacion { background: var(--VERDE); color: white; flex: 2; padding: 0.8rem; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; transition: all 0.2s ease; }
         .btn-cancelar-personalizacion:hover { background: #aaa; }
         .btn-confirmar-personalizacion:hover { background: var(--ROJO); }
 
         .error-mensaje { color: var(--ROJO); font-size: 0.8rem; margin-top: 5px; display: none; }
+
+        /* Toast de notificación flotante al agregar platos */
+        .toast-notificacion {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-25px) scale(0.95);
+            background: linear-gradient(135deg, var(--VERDE) 0%, #247830 100%);
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            border: 2px solid var(--AMARILLO);
+            z-index: 60000;
+            opacity: 0;
+            pointer-events: none;
+            max-width: min(420px, 90vw);
+            text-align: center;
+            white-space: normal;
+            line-height: 1.3;
+            transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .toast-notificacion.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
 
         /* FIX: Estilo de botón WhatsApp flotante con ícono SVG oficial, texto y pulso sutil */
         .whatsapp-btn {
@@ -308,13 +429,36 @@
         .carrito-cantidad { position: absolute; top: -5px; right: -5px; background-color: var(--AMARILLO); color: var(--NEGRO); border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
 
         .overlay-guia { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 50000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
-        .cartel-guia { background: white; padding: 30px; border-radius: 25px; width: 90%; max-width: 380px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 3px solid #CED914; }
+        .cartel-guia { background: white; padding: 30px; border-radius: 25px; width: 90%; max-width: 380px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 3px solid #CED914; animation: modalZoomIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
         @keyframes rebote_carrito { 0% { transform: scale(1); } 50% { transform: scale(1.4); } 100% { transform: scale(1); } }
         .animar-carrito { animation: rebote_carrito 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         @keyframes shake-cart { 0% { transform: scale(1) rotate(0deg); } 20% { transform: scale(1.2) rotate(-15deg); } 40% { transform: scale(1.2) rotate(15deg); } 60% { transform: scale(1.2) rotate(-15deg); } 80% { transform: scale(1.2) rotate(15deg); } 100% { transform: scale(1) rotate(0deg); } }
         .animar-sacudida { animation: shake-cart 0.6s ease-in-out !important; }
         .btn-enviando { background-color: var(--ROJO) !important; transform: scale(0.95); transition: all 0.2s; }
+
+        /* Efecto táctil interactivo al presionar cualquier botón o tarjeta accionable */
+        .btn:active,
+        .btn-agregar:active,
+        .btn-mapa-pro:active,
+        .btn-enviar-reserva:active,
+        .btn-vaciar:active,
+        .btn-finalizar:active,
+        .btn-cancelar-personalizacion:active,
+        .btn-confirmar-personalizacion:active,
+        .cantidad-btn:active,
+        .carrito-item-eliminar:active,
+        .menu-btn-img:active,
+        .sugerencia-item:active,
+        .opcion-personalizacion:active,
+        .metodo-pago-opcion:active {
+            transform: scale(0.96);
+        }
+        .whatsapp-btn:active,
+        .carrito-btn:active {
+            animation: none;
+            transform: scale(0.96);
+        }
 
         @media (max-width: 768px) {
             h1 { font-size: 1.8rem; }
@@ -392,6 +536,8 @@
     </style>
 </head>
 <body>
+    <div id="toast-notificacion" class="toast-notificacion" role="status" aria-live="polite"></div>
+
     <div id="guia-usuario" class="overlay-guia">
         <div class="cartel-guia">
             <div style="font-size: 3rem;">🦐</div>
@@ -542,7 +688,7 @@
                         <button type="button" class="btn" style="width: 100%; background: #4285F4; margin: 0; font-size: 0.85rem;" onclick="obtenerUbicacion()">
                              📍 Enviar mi GPS (Opcional)
                         </button>
-                        <div id="status-ubicacion" style="font-size: 0.75rem; color: var(--VERDE); margin-top: 5px; display: none;"></div>
+                        <div id="status-ubicacion" style="font-size: 0.8rem; color: var(--VERDE); margin-top: 6px; display: none; line-height: 1.4;"></div>
                     </div>
                 </div>
                 
@@ -664,7 +810,7 @@
             </div>
             
             <div style="text-align: center; margin: 2rem 0;">
-                <button class="btn" onclick="mostrarPantalla('menu')">
+                <button class="btn btn-ver-carta" onclick="mostrarPantalla('menu')">
                     Ver Carta 
                 </button>
                 <button class="btn" onclick="mostrarPantalla('reservas')" style="background: var(--ROJO);">
@@ -686,7 +832,7 @@
                     Av. Brasil 2804, Pueblo Libre.
                 </p>
 
-                <a href="https://www.google.com/maps/search/?api=1&query=Tipo's,+Av.+Brasil+2804,+Pueblo+Libre+15084" target="_blank" class="btn-mapa-pro">
+                <a href="https://www.google.com/maps/search/?api=1&query=Cevicheria+Tipos+Av+Brasil+2804+Pueblo+Libre+Lima" target="_blank" rel="noopener noreferrer" class="btn-mapa-pro">
                     Ver Ubicación
                 </a>
             </div>
@@ -780,7 +926,7 @@
                         <div class="plato-precio">S/16</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/tequenos.png" alt="Tequeños langostino">
+                        <img src="img/tequenos.png" alt="Tequeños langostino" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Tequeños Jamon y Queso', 16)">Agregar al pedido</button>
                 </li>
@@ -793,7 +939,7 @@
                         <div class="plato-precio">S/30</div>
                     </div>
                     <div class="plato-imagen">  
-                        <img src="img/causa-cangrejo.png" alt="Causa de pulpa de cangrejo">
+                        <img src="img/causa-cangrejo.png" alt="Causa de pulpa de cangrejo" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Causa de pulpa de cangrejo', 30)">Agregar al pedido</button>
                 </li>
@@ -806,7 +952,7 @@
                         <div class="plato-precio">S/30</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/causa-langostinos.png" alt="Causa de langostinos">
+                        <img src="img/causa-langostinos.png" alt="Causa de langostinos" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Causa de langostinos', 30)">Agregar al pedido</button>
                 </li>
@@ -819,7 +965,7 @@
                         <div class="plato-precio">S/35</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/causa-acebichada.png" alt="Causa acebichada">        
+                        <img src="img/causa-acebichada.png" alt="Causa acebichada" loading="lazy">        
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Causa acebichada', 35, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -832,7 +978,7 @@
                         <div class="plato-precio">S/25</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/causa-pollo.png" alt="Causa de pollo">
+                        <img src="img/causa-pollo.png" alt="Causa de pollo" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Causa de pollo', 25)">Agregar al pedido</button>
                 </li>
@@ -845,7 +991,7 @@
                         <div class="plato-precio">S/18</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/poderoso.png" alt="Poderoso">
+                        <img src="img/poderoso.png" alt="Poderoso" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Poderoso', 18, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -858,7 +1004,7 @@
                         <div class="plato-precio">S/18</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/leche-pantera.png" alt="Leche de pantera">
+                        <img src="img/leche-pantera.png" alt="Leche de pantera" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Leche de pantera', 18, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -871,7 +1017,7 @@
                         <div class="plato-precio">S/16</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/leche-tigre.png" alt="Leche de tigre">  
+                        <img src="img/leche-tigre.png" alt="Leche de tigre" loading="lazy">  
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Leche de tigre', 16, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -894,7 +1040,7 @@
                         <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/cebiche-pescado.png" alt="Cebiche de pescado">        
+                        <img src="img/cebiche-pescado.png" alt="Cebiche de pescado" loading="lazy">        
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche de pescado', 38, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -907,7 +1053,7 @@
                         <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/cebiche-mixto.png" alt="Cebiche mixto">
+                        <img src="img/cebiche-mixto.png" alt="Cebiche mixto" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche mixto', 42, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -919,7 +1065,7 @@
                         <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/cebiche-conchas.png" alt="Cebiche de conchas negras">
+                        <img src="img/cebiche-conchas.png" alt="Cebiche de conchas negras" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche de conchas negras', 40, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -932,7 +1078,7 @@
                         <div class="plato-precio">S/50</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/cebiche-clasico.png" alt="Cebiche clásico">
+                        <img src="img/cebiche-clasico.png" alt="Cebiche clásico" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche clásico', 50, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -944,7 +1090,7 @@
                         <div class="plato-precio">S/36</div>  
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/tiradito.png" alt="Tiradito de pescado">
+                        <img src="img/tiradito.png" alt="Tiradito de pescado" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Tiradito de pescado', 36, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -968,7 +1114,7 @@
                         <div class="plato-precio">S/36</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/combinado-1.png" alt="Combinado 1">
+                        <img src="img/combinado-1.png" alt="Combinado 1" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Combinado 1', 36, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -981,7 +1127,7 @@
                         <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/combinado-2.png" alt="Combinado 2">
+                        <img src="img/combinado-2.png" alt="Combinado 2" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Combinado 2', 40, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>  
@@ -994,7 +1140,7 @@
                         <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/doble-marino.png" alt="Doble Marino">
+                        <img src="img/doble-marino.png" alt="Doble Marino" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Doble Marino', 38, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -1007,7 +1153,7 @@
                         <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/doble-marino-2.png" alt="Doble Marino 2">
+                        <img src="img/doble-marino-2.png" alt="Doble Marino 2" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Doble Marino 2', 42)">Agregar al pedido</button>
                 </li>
@@ -1020,7 +1166,7 @@
                         <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/triple-1.png" alt="Triple Marino 1">
+                        <img src="img/triple-1.png" alt="Triple Marino 1" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Triple Marino 1', 38, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -1033,7 +1179,7 @@
                         <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/triple-2.png" alt="Triple Marino 2">
+                        <img src="img/triple-2.png" alt="Triple Marino 2" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Triple Marino 2', 40, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -1046,7 +1192,7 @@
                         <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/triple-3.png" alt="Triple Marino 3">
+                        <img src="img/triple-3.png" alt="Triple Marino 3" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Triple Marino 3', 38)">Agregar al pedido</button>
                 </li>
@@ -1059,7 +1205,7 @@
                         <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/triple-4.png" alt="Triple Marino 4">
+                        <img src="img/triple-4.png" alt="Triple Marino 4" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Triple Marino 4', 42)">Agregar al pedido</button>
                 </li>
@@ -1072,7 +1218,7 @@
 
     <div id="rondas" class="pantalla">
         <div class="container">
-            <h2>Triples</h2>
+            <h2>Rondas</h2>
             <ul class="plato-lista">
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1083,7 +1229,7 @@
                         <div class="plato-precio">S/68</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/ronda-1.png" alt="Ronda Marina 1">
+                        <img src="img/ronda-1.png" alt="Ronda Marina 1" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Ronda Marina 1', 68, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -1096,7 +1242,7 @@
                         <div class="plato-precio">S/70</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/ronda-2.png" alt="Ronda Marina 2">
+                        <img src="img/ronda-2.png" alt="Ronda Marina 2" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Ronda Marina 2', 70, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
@@ -1109,7 +1255,7 @@
                         <div class="plato-precio">S/66</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/ronda-3.png" alt="Ronda Marina 3">
+                        <img src="img/ronda-3.png" alt="Ronda Marina 3" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Ronda Marina 3', 66)">Agregar al pedido</button>
                 </li>
@@ -1122,7 +1268,7 @@
                         <div class="plato-precio">S/69</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/ronda-4.png" alt="Ronda Marina 4">
+                        <img src="img/ronda-4.png" alt="Ronda Marina 4" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Ronda Marina 4', 69)">Agregar al pedido</button>
                 </li>
@@ -1146,7 +1292,7 @@
                         <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/jalea-mixta.png" alt="Jalea Mixta">        
+                        <img src="img/jalea-mixta.png" alt="Jalea Mixta" loading="lazy">        
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Jalea Mixta', 40)">Agregar al pedido</button>
                 </li>
@@ -1159,7 +1305,7 @@
                         <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/jalea-pescado.png" alt="Jalea de pescado">
+                        <img src="img/jalea-pescado.png" alt="Jalea de pescado" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Jalea de pescado', 42)">Agregar al pedido</button>
                 </li>
@@ -1172,7 +1318,7 @@
                         <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chicharron-pescado.png" alt="Chicharrón de pescado">
+                        <img src="img/chicharron-pescado.png" alt="Chicharrón de pescado" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Chicharrón de pescado', 40)">Agregar al pedido</button>
                 </li>
@@ -1186,7 +1332,7 @@
                         <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chicharron-pota.png" onerror="this.onerror=null; this.src='img/chicharron-pescado.png';" alt="Chicharrón de pota">
+                        <img src="img/chicharron-pota.png" onerror="this.onerror=null; this.src='img/chicharron-pescado.png';" alt="Chicharrón de pota" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Chicharrón de pota', 38)">Agregar al pedido</button>
                 </li>
@@ -1198,7 +1344,7 @@
                         <div class="plato-precio">S/50</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chicharron-calamar.png" onerror="this.onerror=null; this.src='img/chicharron-pescado.png';" alt="Chicharrón de calamar">
+                        <img src="img/chicharron-calamar.png" onerror="this.onerror=null; this.src='img/chicharron-pescado.png';" alt="Chicharrón de calamar" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Chicharrón de calamar', 50)">Agregar al pedido</button>
                 </li>
@@ -1211,7 +1357,7 @@
                         <div class="plato-precio">S/48</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chicharron-langostino.png" alt="Chicharrón de langostinos">
+                        <img src="img/chicharron-langostino.png" alt="Chicharrón de langostinos" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Chicharrón de langostinos', 48)">Agregar al pedido</button>
                 </li>
@@ -1235,7 +1381,7 @@
                         <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/cabrilla-dorada.jpg" alt="Cabrilla dorada">
+                        <img src="img/cabrilla-dorada.jpg" alt="Cabrilla dorada" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Cabrilla dorada', 42)">Agregar al pedido</button>
                 </li>
@@ -1248,7 +1394,7 @@
                         <div class="plato-precio">S/45</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/cabrilla-ajo.png" alt="Cabrilla al ajo">
+                        <img src="img/cabrilla-ajo.png" alt="Cabrilla al ajo" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Cabrilla al ajo', 45)">Agregar al pedido</button>
                 </li>
@@ -1261,7 +1407,7 @@
                         <div class="plato-precio">S/45</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/cabrilla-ajillo.png" alt="Cabrilla al ajillo">
+                        <img src="img/cabrilla-ajillo.png" alt="Cabrilla al ajillo" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Cabrilla al ajillo', 45)">Agregar al pedido</button>
                 </li>
@@ -1274,7 +1420,7 @@
                         <div class="plato-precio">S/50</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/cabrilla-lo-macho.png" alt="Cabrilla a lo macho">
+                        <img src="img/cabrilla-lo-macho.png" alt="Cabrilla a lo macho" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Cabrilla a lo macho', 50)">Agregar al pedido</button>
                 </li>
@@ -1286,7 +1432,7 @@
                         <div class="plato-precio">S/50</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/sudado-cabrilla.png" onerror="this.onerror=null; this.src='img/sudado-filete.png';" alt="Sudado de cabrilla">
+                        <img src="img/sudado-cabrilla.png" onerror="this.onerror=null; this.src='img/sudado-filete.png';" alt="Sudado de cabrilla" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Sudado de cabrilla', 50)">Agregar al pedido</button>
                 </li>
@@ -1299,7 +1445,7 @@
                         <div class="plato-precio">S/32</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/trucha-dorada.png" alt="Trucha dorada">
+                        <img src="img/trucha-dorada.png" alt="Trucha dorada" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Trucha dorada', 32)">Agregar al pedido</button>
                 </li>
@@ -1322,7 +1468,7 @@
                         <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/parihuela.png" alt="Parihuela">
+                        <img src="img/parihuela.png" alt="Parihuela" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Parihuela', 40)">Agregar al pedido</button>
                 </li>
@@ -1334,7 +1480,7 @@
                         <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chupe-pescado.png" alt="Chupe de pescado">
+                        <img src="img/chupe-pescado.png" alt="Chupe de pescado" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Chupe de pescado', 38)">Agregar al pedido</button>
                 </li>
@@ -1346,7 +1492,7 @@
                         <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chupe-langostino.png" alt="Chupe de langostinos">        
+                        <img src="img/chupe-langostino.png" alt="Chupe de langostinos" loading="lazy">        
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Chupe de langostinos', 38)">Agregar al pedido</button>
                 </li>
@@ -1358,7 +1504,7 @@
                         <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/sudado-filete.png" alt="Sudado de pescado filete">
+                        <img src="img/sudado-filete.png" alt="Sudado de pescado filete" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Sudado de pescado filete', 40)">Agregar al pedido</button>
                 </li>
@@ -1381,7 +1527,7 @@
                         <div class="plato-precio">S/35</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/arroz-mariscos.png" alt="Arroz con mariscos">      
+                        <img src="img/arroz-mariscos.png" alt="Arroz con mariscos" loading="lazy">      
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Arroz con mariscos', 35)">Agregar al pedido</button>
                 </li>
@@ -1393,7 +1539,7 @@
                         <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/arroz-langostinos.png" alt="Arroz con langostinos">
+                        <img src="img/arroz-langostinos.png" alt="Arroz con langostinos" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Arroz con langostinos', 38)">Agregar al pedido</button>
                 </li>
@@ -1405,7 +1551,7 @@
                         <div class="plato-precio">S/35</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chaufa-mariscos.png" alt="Arroz chaufa de mariscos">
+                        <img src="img/chaufa-mariscos.png" alt="Arroz chaufa de mariscos" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de mariscos', 35)">Agregar al pedido</button>
                 </li>
@@ -1417,7 +1563,7 @@
                         <div class="plato-precio">S/30</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chaufa-pollo.png" alt="Arroz chaufa de pollo">
+                        <img src="img/chaufa-pollo.png" alt="Arroz chaufa de pollo" loading="lazy">
                     </div>          
                     <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de pollo', 30)">Agregar al pedido</button>
                 </li>
@@ -1429,7 +1575,7 @@
                         <div class="plato-precio">S/30</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chaufa-carne.png" alt="Arroz chaufa de carne">
+                        <img src="img/chaufa-carne.png" alt="Arroz chaufa de carne" loading="lazy">
                     </div>          
                     <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de carne', 30)">Agregar al pedido</button>
                 </li>
@@ -1441,7 +1587,7 @@
                         <div class="plato-precio">S/35</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chaufa-pescado.jpg" alt="Arroz chaufa de pescado">
+                        <img src="img/chaufa-pescado.jpg" alt="Arroz chaufa de pescado" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de pescado', 35)">Agregar al pedido</button>
                 </li>
@@ -1453,7 +1599,7 @@
                         <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/picante-langostinos.png" alt="Picante de langostinos">
+                        <img src="img/picante-langostinos.png" alt="Picante de langostinos" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Picante de langostinos', 42)">Agregar al pedido</button>
                 </li>
@@ -1465,7 +1611,7 @@
                         <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/pescado-lo-macho.jpg" alt="Pescado a lo macho">
+                        <img src="img/pescado-lo-macho.jpg" alt="Pescado a lo macho" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Pescado a lo macho', 42)">Agregar al pedido</button>
                 </li>
@@ -1477,7 +1623,7 @@
                         <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/filete-salsa.png" alt="Filete en salsa de langostinos">
+                        <img src="img/filete-salsa.png" alt="Filete en salsa de langostinos" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Filete en salsa de langostinos', 42)">Agregar al pedido</button>
                 </li>
@@ -1489,7 +1635,7 @@
                         <div class="plato-precio">S/32</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/filete-plancha.png" alt="Filete de pescado">
+                        <img src="img/filete-plancha.png" alt="Filete de pescado" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Filete de pescado', 32, ['Plancha', 'Frito'])">Agregar al pedido</button>
                     </li>
@@ -1501,7 +1647,7 @@
                         <div class="plato-precio">S/32</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/saltado.png" alt="Saltado">
+                        <img src="img/saltado.png" alt="Saltado" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Saltado', 32, ['Cuadril', 'Pollo'])">Agregar al pedido</button>
                 </li>        
@@ -1513,7 +1659,7 @@
                         <div class="plato-precio">S/45</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/lomo-saltado.png" alt="Lomo fino saltado">   
+                        <img src="img/lomo-saltado.png" alt="Lomo fino saltado" loading="lazy">   
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Lomo fino saltado', 45)">Agregar al pedido</button>
                 </li>
@@ -1525,7 +1671,7 @@
                         <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/bisteck.png" alt="Bisteck a lo pobre">
+                        <img src="img/bisteck.png" alt="Bisteck a lo pobre" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Bisteck a lo pobre', 38)">Agregar al pedido</button>
                 </li>
@@ -1537,7 +1683,7 @@
                         <div class="plato-precio">S/32</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/pollo-plancha.png" alt="Pollo a la plancha">
+                        <img src="img/pollo-plancha.png" alt="Pollo a la plancha" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Pollo a la plancha con arroz y papas fritas', 32)">Agregar al pedido</button>
                 </li>
@@ -1549,7 +1695,7 @@
                         <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/fetuccini-huancaina.png" alt="Fetuccini a la huancaina">
+                        <img src="img/fetuccini-huancaina.png" alt="Fetuccini a la huancaina" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Fetuccini a la huancaina con', 38, ['Cuadril', 'Pollo'])">Agregar al pedido</button>
                 </li>
@@ -1561,7 +1707,7 @@
                         <div class="plato-precio">S/46</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/fetuccini-lomo.png" alt="Fetuccini a la huancaina con lomo">
+                        <img src="img/fetuccini-lomo.png" alt="Fetuccini a la huancaina con lomo" loading="lazy">
                     </div>
                       <button class="btn-agregar" onclick="agregarAlCarrito('Fetuccini a la huancaina con lomo fino', 46)">Agregar al pedido</button>
                 </li>
@@ -1573,7 +1719,7 @@
                         <div class="plato-precio">S/36</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/fetuccini-langos.png" alt="Fetuccini con Langostinos">        
+                        <img src="img/fetuccini-langos.png" alt="Fetuccini con Langostinos" loading="lazy">        
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Fetuccini con Langostinos', 36)">Agregar al pedido</button>
                 </li>
@@ -1596,7 +1742,7 @@
                         <div class="plato-precio">S/6</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/arroz-porcion.png" alt="Arroz">
+                        <img src="img/arroz-porcion.png" alt="Arroz" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Porción de Arroz', 6)">Agregar al pedido</button>
                 </li>
@@ -1608,7 +1754,7 @@
                         <div class="plato-precio">S/6</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chifles.png" alt="Chifles">            
+                        <img src="img/chifles.png" alt="Chifles" loading="lazy">            
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Chifles', 6)">Agregar al pedido</button>
                 </li>
@@ -1620,7 +1766,7 @@
                         <div class="plato-precio">S/6</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/choclo.png" alt="Choclo">
+                        <img src="img/choclo.png" alt="Choclo" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Choclo', 6)">Agregar al pedido</button>
                 </li>
@@ -1632,7 +1778,7 @@
                         <div class="plato-precio">S/6</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/camote.png" onerror="this.onerror=null; this.src='img/btn-guarniciones.png';" alt="Camote sancochado">
+                        <img src="img/camote.png" onerror="this.onerror=null; this.src='img/btn-guarniciones.png';" alt="Camote sancochado" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Camote sancochado', 6)">Agregar al pedido</button>
                 </li>
@@ -1644,7 +1790,7 @@
                         <div class="plato-precio">S/6</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/canchita.png" alt="Canchita">
+                        <img src="img/canchita.png" alt="Canchita" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Canchita', 6)">Agregar al pedido</button>
                 </li>
@@ -1656,7 +1802,7 @@
                         <div class="plato-precio">S/6</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/yucas.png" alt="Yucas">        
+                        <img src="img/yucas.png" alt="Yucas" loading="lazy">        
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Yucas Fritas/Sancochadas', 6)">Agregar al pedido</button>
                 </li>
@@ -1668,7 +1814,7 @@
                         <div class="plato-precio">S/6</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/yuyo.png" alt="Yuyo">
+                        <img src="img/yuyo.png" alt="Yuyo" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Yuyo frito/sancochado', 6)">Agregar al pedido</button>
                 </li>
@@ -1704,7 +1850,7 @@
                         </div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chicha.png" alt="Chicha Morada">
+                        <img src="img/chicha.png" alt="Chicha Morada" loading="lazy">
                     </div>
                     <!-- FIX: Verificados precios de Chicha Morada (Litro: S/18, Copa: S/9) -->
                     <div style="display: flex; gap: 10px; margin-top: 10px;">
@@ -1729,7 +1875,7 @@
                         </div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/chicha-frozen.png" onerror="this.onerror=null; this.src='img/chicha.png';" alt="Chicha morada Frozen">
+                        <img src="img/chicha-frozen.png" onerror="this.onerror=null; this.src='img/chicha.png';" alt="Chicha morada Frozen" loading="lazy">
                     </div>
                     <div style="display: flex; gap: 10px; margin-top: 10px;">
                         <button class="btn-agregar" onclick="agregarAlCarrito('Chicha morada Frozen - Litro', 20)">Litro</button>
@@ -1753,7 +1899,7 @@
                         </div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/limonada.png" alt="Limonada">
+                        <img src="img/limonada.png" alt="Limonada" loading="lazy">
                     </div>
                     <!-- FIX: Verificados precios de Limonada (Litro: S/18, Copa: S/9) -->
                     <div style="display: flex; gap: 10px; margin-top: 10px;">
@@ -1778,7 +1924,7 @@
                         </div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/limonada-frozen.png" alt="Limonada frozen">
+                        <img src="img/limonada-frozen.png" alt="Limonada frozen" loading="lazy">
                     </div>
                     <!-- FIX: Verificados precios de Limonada Frozen (Litro: S/20, Copa: S/10) -->
                     <div style="display: flex; gap: 10px; margin-top: 10px;">
@@ -1803,7 +1949,7 @@
                         </div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/maracuya.png" alt="Maracuyá">
+                        <img src="img/maracuya.png" alt="Maracuyá" loading="lazy">
                     </div>
                     <!-- FIX: Verificados precios de Maracuyá (Litro: S/18, Copa: S/9) -->
                     <div style="display: flex; gap: 10px; margin-top: 10px;">
@@ -1828,7 +1974,7 @@
                         </div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/maracuya-frozen.png" alt="Maracuyá Frozen">        
+                        <img src="img/maracuya-frozen.png" alt="Maracuyá Frozen" loading="lazy">        
                     </div>
                     <!-- FIX: Verificados precios de Maracuyá Frozen (Litro: S/20, Copa: S/10) -->
                     <div style="display: flex; gap: 10px; margin-top: 10px;">
@@ -1844,7 +1990,7 @@
                         <div class="plato-precio">S/7</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/inka-coca.png" onerror="this.onerror=null; this.src='img/btn-bebidas.png';" alt="Inka / Coca personal">
+                        <img src="img/inka-coca.png" onerror="this.onerror=null; this.src='img/btn-bebidas.png';" alt="Inka / Coca personal" loading="lazy">
                     </div>
                     <div style="display: flex; gap: 10px; margin-top: 10px;">
                         <button class="btn-agregar" onclick="agregarAlCarrito('Inka Kola Personal', 7)">Inka Kola</button>
@@ -1859,7 +2005,7 @@
                         <div class="plato-precio">S/14</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/gaseosa-1-5.png" onerror="this.onerror=null; this.src='img/btn-bebidas.png';" alt="Gaseosa 1.5 lt.">
+                        <img src="img/gaseosa-1-5.png" onerror="this.onerror=null; this.src='img/btn-bebidas.png';" alt="Gaseosa 1.5 lt." loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Gaseosa 1.5 lt.', 14)">Agregar al pedido</button>
                 </li>
@@ -1871,7 +2017,7 @@
                         <div class="plato-precio">S/7</div>
                     </div>
                     <div class="plato-imagen">
-                        <img src="img/agua-mineral.png" onerror="this.onerror=null; this.src='img/btn-bebidas.png';" alt="Agua mineral">
+                        <img src="img/agua-mineral.png" onerror="this.onerror=null; this.src='img/btn-bebidas.png';" alt="Agua mineral" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Agua mineral', 7)">Agregar al pedido</button>
                 </li>
@@ -1904,12 +2050,37 @@
         let opcionesModal = [];
         let metodoPagoSeleccionado = 'efectivo';
         let ubicacionURL = ""; // VARIABLE PARA EL GPS
+        let toastTimeout = null;
+
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast-notificacion');
+            if (!toast) return;
+
+            toast.textContent = mensaje;
+            toast.classList.remove('visible');
+            void toast.offsetWidth;
+            toast.classList.add('visible');
+
+            if (toastTimeout) {
+                clearTimeout(toastTimeout);
+            }
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('visible');
+            }, 2000);
+        }
 
         function mostrarPantalla(id) {
             document.querySelectorAll('.pantalla').forEach(p => {
                 p.classList.remove('activa');
             });
-            document.getElementById(id).classList.add('activa');
+            const pantallaObjetivo = document.getElementById(id);
+            if (pantallaObjetivo) {
+                pantallaObjetivo.querySelectorAll('.menu-btn-img, .plato-item').forEach(el => {
+                    el.classList.remove('animacion-lista');
+                });
+                void pantallaObjetivo.offsetWidth;
+                pantallaObjetivo.classList.add('activa');
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1945,12 +2116,17 @@
             }
 
             if (botonPresionado && botonPresionado.classList && botonPresionado.classList.contains('btn-agregar')) {
-                const textoOriginal = botonPresionado.innerHTML;
+                if (!botonPresionado.dataset.textoOriginal) {
+                    botonPresionado.dataset.textoOriginal = botonPresionado.innerHTML;
+                }
+                if (botonPresionado.dataset.listoTimer) {
+                    clearTimeout(Number(botonPresionado.dataset.listoTimer));
+                }
                 botonPresionado.classList.add('btn-enviando');
                 botonPresionado.innerHTML = "✅ ¡LISTO!";
-                setTimeout(() => {
+                botonPresionado.dataset.listoTimer = setTimeout(() => {
                     botonPresionado.classList.remove('btn-enviando');
-                    botonPresionado.innerHTML = textoOriginal;
+                    botonPresionado.innerHTML = botonPresionado.dataset.textoOriginal;
                 }, 1000);
             }
 
@@ -1977,6 +2153,7 @@
             }
 
             actualizarCarrito();
+            mostrarToast(`✅ ${nombre} agregado`);
         }
 
         function modificarCantidad(index, cambio) {
@@ -2091,6 +2268,9 @@
                 carritoResumen.style.display = 'none';
                 carritoBotones.style.display = 'none';
                 sugerenciasContainer.style.display = 'none';
+                if (subtotalCarrito) subtotalCarrito.textContent = 'S/ 0.00';
+                if (envioCarrito) envioCarrito.textContent = 'S/ 0.00';
+                if (totalCarrito) totalCarrito.textContent = 'S/ 0.00';
             } else {
                 carritoVacio.style.display = 'none';
                 carritoResumen.style.display = 'block';
@@ -2125,8 +2305,9 @@
                 });
                 
                 carritoItems.innerHTML = html;
-                subtotalCarrito.textContent = `S/ ${subtotal.toFixed(2)}`;
-                envioCarrito.textContent = 'Por coordinar';
+                if (subtotalCarrito) subtotalCarrito.textContent = `S/ ${subtotal.toFixed(2)}`;
+                if (envioCarrito) envioCarrito.textContent = 'Por coordinar';
+                if (totalCarrito) totalCarrito.textContent = `S/ ${subtotal.toFixed(2)}`;
                 
                 mostrarSugerencias();
             }
@@ -2215,9 +2396,17 @@
         }
 
         function agregarSugerencia(nombre, precio) {
+            let sugerenciaItem = null;
+            try {
+                if (typeof event !== 'undefined' && event && event.target) {
+                    sugerenciaItem = event.target.closest('.sugerencia-item');
+                }
+            } catch (e) {
+                sugerenciaItem = null;
+            }
+
             agregarAlCarrito(nombre, precio);
-            const sugerenciaItem = event.target.closest('.sugerencia-item');
-            if (sugerenciaItem) {
+            if (sugerenciaItem && sugerenciaItem.isConnected) {
                 sugerenciaItem.style.background = 'var(--verde-claro)';
                 sugerenciaItem.style.borderColor = 'var(--VERDE)';
                 sugerenciaItem.innerHTML = `
@@ -2291,6 +2480,7 @@
                 }
             }
             document.getElementById('modal-personalizacion').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
         }
 
         function confirmarPersonalizacion() {
@@ -2388,10 +2578,12 @@
                 opcionesContainer.appendChild(seccionAji);
             }
             document.getElementById('modal-personalizacion').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
         }
 
         function cerrarModalPersonalizacion() {
             document.getElementById('modal-personalizacion').style.display = 'none';
+            document.body.style.overflow = 'auto';
             platoActual = null;
             precioActual = 0;
             opcionesSeleccionadas = {};
@@ -2420,10 +2612,12 @@
             actualizarResumenPedido();
             actualizarTotalPedido();
             document.getElementById('modal-formulario-pedido').style.display = 'block';
+            document.body.style.overflow = 'hidden';
         }
 
         function cerrarFormularioPedido() {
             document.getElementById('modal-formulario-pedido').style.display = 'none';
+            document.body.style.overflow = 'auto';
             limpiarErrores();
         }
 
@@ -2465,7 +2659,7 @@
             actualizarTotalPedido();
         }
 
-        // FIX: Reescribir actualizarTotalPedido para calcular directamente desde el array carrito
+        // FIX: Reescribir actualizarTotalPedido para calcular directamente desde el array carrito y actualizar #total-recordatorio
         function actualizarTotalPedido() {
             const subtotal = calcularSubtotalCarrito();
             
@@ -2475,13 +2669,23 @@
             }
             
             const totalElement = document.getElementById('total-pedido');
+            const totalRecordatorio = document.getElementById('total-recordatorio');
             const seccionDelivery = document.getElementById('seccion-delivery');
+            const esDelivery = seccionDelivery && seccionDelivery.style.display === 'block';
             
             if (totalElement) {
-                if (seccionDelivery && seccionDelivery.style.display === 'block') {
+                if (esDelivery) {
                     totalElement.innerHTML = `S/ ${subtotal.toFixed(2)} <span style="color: #d32f2f; font-size: 0.75em; font-weight: bold;">+ delivery</span>`;
                 } else {
                     totalElement.innerHTML = `S/ ${subtotal.toFixed(2)}`;
+                }
+            }
+
+            if (totalRecordatorio) {
+                if (esDelivery) {
+                    totalRecordatorio.innerHTML = `S/ ${subtotal.toFixed(2)} <span style="color: #d32f2f; font-size: 0.85em;">+ delivery</span>`;
+                } else {
+                    totalRecordatorio.textContent = `S/ ${subtotal.toFixed(2)}`;
                 }
             }
             
@@ -2496,7 +2700,11 @@
             document.getElementById('instrucciones').value = '';
             document.getElementById('monto-efectivo').value = '';
             ubicacionURL = "";
-            document.getElementById('status-ubicacion').style.display = 'none';
+            const statusUbicacion = document.getElementById('status-ubicacion');
+            if (statusUbicacion) {
+                statusUbicacion.style.display = 'none';
+                statusUbicacion.innerHTML = '';
+            }
             seleccionarTipoPedido('recoger');
             seleccionarMetodoPago('efectivo');
             limpiarErrores();
@@ -2620,27 +2828,47 @@
             }
         }
 
-        // FIX: Corrección del enlace de Google Maps con formato universal q=lat,lon y alta precisión GPS
+        // FIX: Manejo específico de errores de GPS y enlace de verificación en Google Maps
         function obtenerUbicacion() {
             const status = document.getElementById('status-ubicacion');
             if (!navigator.geolocation) {
-                alert("Tu navegador no soporta geolocalización");
+                if (status) {
+                    status.style.display = 'block';
+                    status.textContent = "❌ Tu navegador no soporta geolocalización. Ingresa tu dirección arriba.";
+                    status.style.color = "var(--ROJO)";
+                } else {
+                    alert("Tu navegador no soporta geolocalización");
+                }
                 return;
             }
             status.style.display = 'block';
-            status.innerText = "⏳ Localizando...";
+            status.textContent = "⏳ Localizando tu ubicación GPS...";
             status.style.color = "#666";
             
             navigator.geolocation.getCurrentPosition((position) => {
-                const lat = position.coords.latitude;
-                const lon = position.coords.longitude;
-                // FIX: Enlace universal y válido para abrir la posición GPS del cliente en Google Maps
+                const lat = Number(position.coords.latitude);
+                const lon = Number(position.coords.longitude);
                 ubicacionURL = `https://www.google.com/maps?q=${lat},${lon}`;
-                status.innerText = "✅ Ubicación capturada con éxito";
                 status.style.color = "var(--VERDE)";
-            }, () => {
-                status.innerText = "❌ No se pudo obtener la ubicación";
+                status.innerHTML = `✅ Ubicación capturada con éxito<br><a href="${ubicacionURL}" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: underline; font-weight: 600; display: inline-block; margin-top: 4px;">📍 Ver mi ubicación en el mapa</a>`;
+            }, (error) => {
+                ubicacionURL = "";
                 status.style.color = "var(--ROJO)";
+                let mensajeError = "❌ No se pudo obtener la ubicación. Ingresa tu dirección arriba.";
+                if (error) {
+                    switch (error.code) {
+                        case error.PERMISSION_DENIED:
+                            mensajeError = "❌ Permiso de GPS denegado. Activa los permisos de ubicación en tu navegador o escribe tu dirección.";
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            mensajeError = "❌ Ubicación no disponible. Verifica que el GPS de tu dispositivo esté encendido.";
+                            break;
+                        case error.TIMEOUT:
+                            mensajeError = "⏱️ Tiempo de espera agotado al buscar el GPS. Intenta nuevamente o escribe tu dirección.";
+                            break;
+                    }
+                }
+                status.textContent = mensajeError;
             }, {
                 enableHighAccuracy: true,
                 timeout: 10000,
@@ -2701,8 +2929,19 @@
             
             if (!valido) return;
 
-            const btn = event.target;
-            if (!btn.dataset.confirmando) {
+            let btn = null;
+            try {
+                if (typeof event !== 'undefined' && event && event.target) {
+                    btn = event.target;
+                }
+            } catch (e) {
+                btn = null;
+            }
+            if (!btn) {
+                btn = document.querySelector('#modal-formulario-pedido .btn-confirmar-personalizacion');
+            }
+
+            if (btn && !btn.dataset.confirmando) {
                 const originalText = btn.textContent;
                 btn.textContent = '👉 ¿CONFIRMAR ENVÍO? 👈';
                 btn.style.background = 'var(--AMARILLO)';
@@ -2723,7 +2962,7 @@
             enviarPedidoWhatsApp();
         }
 
-        // FIX: enviarPedidoWhatsApp valida total > 0 y formatea subtotal y total exactos calculados matemáticamente
+        // FIX: enviarPedidoWhatsApp valida total > 0, formatea subtotal/total y genera mapa automático si no hubo GPS
         function enviarPedidoWhatsApp() {
             const subtotalCalculado = calcularSubtotalCarrito();
             if (!carrito || carrito.length === 0 || subtotalCalculado <= 0) {
@@ -2740,10 +2979,13 @@
             mensaje += `*MODALIDAD:* ${esDelivery ? 'Delivery 🚚' : 'Recoger en tienda 🏃'}\n`;
             
             if (esDelivery) {
-                const direccionEscrita = document.getElementById('cliente-direccion').value;
+                const direccionEscrita = document.getElementById('cliente-direccion').value.trim();
                 mensaje += `*DIRECCIÓN:* ${direccionEscrita}\n`;
                 if (ubicacionURL) {
                     mensaje += `*UBICACIÓN GPS:* ${ubicacionURL}\n`;
+                } else if (direccionEscrita) {
+                    const enlaceMapsDireccion = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccionEscrita + ', Lima, Peru')}`;
+                    mensaje += `*VER EN MAPA:* ${enlaceMapsDireccion}\n`;
                 }
             }
             
@@ -2810,6 +3052,13 @@
             
             window.open(`https://wa.me/51977420834?text=${encodeURIComponent(mensaje)}`, '_blank');
         }
+
+        document.addEventListener('animationend', function(e) {
+            if (e.animationName === 'fadeSlideUp' && e.target.classList &&
+                (e.target.classList.contains('menu-btn-img') || e.target.classList.contains('plato-item'))) {
+                e.target.classList.add('animacion-lista');
+            }
+        });
 
         document.addEventListener('DOMContentLoaded', function() {
             actualizarCarrito();
