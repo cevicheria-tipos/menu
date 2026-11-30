@@ -1,3 +1,32 @@
+Created carta-actualizada.html
+Ran validate updated menu prices and items · Exited with code 1
+Ran run price consistency verification script · Exited with code 1
+Ran verify prices in PowerShell · Exited with code 1
+Ran verify beverages and JS syntax
+Ran clean temporary JS check file
+
+Aquí tienes tu carta actualizada para delivery/para llevar (sin **cervezas** ni **aperitivos**, y sin **Chupe de camarones** por estar tachado). También guardé una copia lista en [carta-actualizada.html](file:///C:/Users/JJ415/.gemini/antigravity/brain/c78f43ff-487d-4bd9-8aad-43ff24c0ca20/scratch/carta-actualizada.html).
+
+### Resumen de cambios aplicados
+- **Precios actualizados** (tanto en la vista `S/` como en el `onclick` que suma al carrito):
+  - **Entradas:** Causa de pulpa de cangrejo (`S/30`), Causa de langostinos (`S/30`), Causa acebichada (`S/35`), Causa de pollo (`S/25`).
+  - **Cebiches:** Cebiche de pescado (`S/38`), Cebiche mixto (`S/42`), Cebiche de conchas negras (`S/40`), Cebiche clásico (`S/50`), Tiradito de pescado (`S/36`).
+  - **Combinaciones y Rondas:** Combinado 1 (`S/36`), Combinado 2 (`S/40`), Doble Marino (`S/38`), Triple Marino 1 (`S/38`), Triple Marino 2 (`S/40`), Ronda Marina 1 (`S/68`), Ronda Marina 2 (`S/70`).
+  - **Chicharrones y Pescados Enteros:** Jalea Mixta (`S/40`), Jalea de pescado (`S/42`), Chicharrón de pescado (`S/40`), Cabrilla dorada (`S/42`), Cabrilla al ajillo (`S/45`), Cabrilla a lo macho (`S/50`), Trucha dorada (`S/32`).
+  - **Sopas y Sudados:** Parihuela (`S/40`), Chupe de pescado (`S/38`), Chupe de langostinos (`S/38`), Sudado de pescado filete (`S/40`).
+  - **Platos de Fondo:** Arroz con mariscos (`S/35`), Arroz con langostinos (`S/38`), Arroz chaufa de mariscos (`S/35`), Arroz chaufa de pollo/carne (`S/30`), Arroz chaufa de pescado (`S/35`), Picante de langostinos (`S/42`), Pescado a lo macho (`S/42`), Filete en salsa de langostinos (`S/42`), Filete de pescado a la plancha/frito (`S/32`), Saltado de Cuadril/Pollo (`S/32`), Lomo fino saltado (`S/45`), Bisteck a lo pobre (`S/38`), Pollo a la plancha (`S/32`), Fetuccini a la huancaina c/ Cuadril/pollo (`S/38`), Fetuccini a la huancaina c/ lomo fino (`S/46`), Fetuccini con Langostinos (`S/36`).
+- **Productos nuevos agregados** (con imagen de respaldo `onerror` para que no se rompa si aún no subes su foto):
+  - **Chicharrones:** `Chicharrón de calamar` (`S/50`)
+  - **Pescados Enteros:** `Sudado de cabrilla` (`S/50`)
+  - **Guarniciones:** `Camote sancochado` (`S/6`)
+  - **Bebidas:** `Chicha morada Frozen` (Litro `S/20` / Copa `S/10`), `Inka / Coca personal` (`S/7` con botones separados para Inka Kola y Coca-Cola), `Gaseosa 1.5 lt.` (`S/14`), `Agua mineral` (`S/7`).
+  - También actualicé `obtenerImagenPlato()` y `mostrarSugerencias()` en el `<script>` para reconocer los nuevos productos.
+- **Puntos a revisar (no aparecían en la lista nueva):**
+  - Se mantuvieron con su precio anterior: `Doble Marino 2` (`S/42`), `Triple Marino 3` (`S/38`), `Triple Marino 4` (`S/42`), `Ronda Marina 3` (`S/66`), `Ronda Marina 4` (`S/69`) y `Yuyo frito / sancochado` (`S/6`). Avísame si deseas cambiarles el precio o quitarlos (nota que `Triple Marino 3` quedó en `S/38`, igual que `Triple Marino 1`).
+
+---
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -790,12 +819,12 @@
                             <div class="plato-nombre">Causa de pulpa de cangrejo</div>
                             <div class="plato-desc">La tradicional causa rellena de verduras, pulpa de cangrejo y mayonesa.</div>
                         </div>
-                        <div class="plato-precio">S/25</div>
+                        <div class="plato-precio">S/30</div>
                     </div>
                     <div class="plato-imagen">  
                         <img src="img/causa-cangrejo.png" alt="Causa de pulpa de cangrejo">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Causa de pulpa de cangrejo', 25)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Causa de pulpa de cangrejo', 30)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -803,12 +832,12 @@
                             <div class="plato-nombre">Causa de langostinos</div>
                             <div class="plato-desc">La tradicional causa rellena de verduras, pulpa de langostinos y mayonesa.</div>
                         </div>
-                        <div class="plato-precio">S/25</div>
+                        <div class="plato-precio">S/30</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/causa-langostinos.png" alt="Causa de langostinos">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Causa de langostinos', 25)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Causa de langostinos', 30)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -816,12 +845,12 @@
                             <div class="plato-nombre">Causa acebichada</div>
                             <div class="plato-desc">El dúo perfecto. Deliciosa causa limeña de pulpa de cangrejo acompañada nuestro cebiche de pescado.</div>
                         </div>
-                        <div class="plato-precio">S/30</div>
+                        <div class="plato-precio">S/35</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/causa-acebichada.png" alt="Causa acebichada">        
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Causa acebichada', 30, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Causa acebichada', 35, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
                  <li class="plato-item">
                     <div class="plato-info">
@@ -829,12 +858,12 @@
                             <div class="plato-nombre">Causa de pollo</div>
                             <div class="plato-desc">La tradicional causa rellena de verduras, pollo desmenuzado y mayonesa.</div>
                         </div>
-                        <div class="plato-precio">S/23</div>
+                        <div class="plato-precio">S/25</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/causa-pollo.png" alt="Causa de pollo">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Causa de pollo', 23)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Causa de pollo', 25)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -891,12 +920,12 @@
                         <div class="plato-texto">
                             <div class="plato-nombre">Cebiche de pescado</div>
                         </div>
-                        <div class="plato-precio">S/35</div>
+                        <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/cebiche-pescado.png" alt="Cebiche de pescado">        
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche de pescado', 35, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche de pescado', 38, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
                  <li class="plato-item">
                     <div class="plato-info">
@@ -904,24 +933,24 @@
                             <div class="plato-nombre">Cebiche mixto</div>
                             <div class="plato-desc">(Pescado, pulpo, langostino)</div>
                         </div>
-                        <div class="plato-precio">S/38</div>
+                        <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/cebiche-mixto.png" alt="Cebiche mixto">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche mixto', 38, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche mixto', 42, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Cebiche de conchas negras</div>
                         </div>
-                        <div class="plato-precio">S/36</div>
+                        <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/cebiche-conchas.png" alt="Cebiche de conchas negras">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche de conchas negras', 36, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche de conchas negras', 40, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -929,24 +958,24 @@
                             <div class="plato-nombre">Cebiche clásico</div>
                             <div class="plato-desc">(Pescado, conchas negras, camote, canchita serrana)</div>
                         </div>
-                        <div class="plato-precio">S/48</div>
+                        <div class="plato-precio">S/50</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/cebiche-clasico.png" alt="Cebiche clásico">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche clásico', 48, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Cebiche clásico', 50, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Tiradito de pescado</div>
                         </div>
-                        <div class="plato-precio">S/32</div>  
+                        <div class="plato-precio">S/36</div>  
                     </div>
                     <div class="plato-imagen">
                         <img src="img/tiradito.png" alt="Tiradito de pescado">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Tiradito de pescado', 32, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Tiradito de pescado', 36, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
             </ul>
             <div style="text-align: center;">
@@ -965,12 +994,12 @@
                             <div class="plato-nombre">Combinado 1</div>
                             <div class="plato-desc">(Cebiche de pescado con chicharrón de pota)</div>
                         </div>
-                        <div class="plato-precio">S/32</div>
+                        <div class="plato-precio">S/36</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/combinado-1.png" alt="Combinado 1">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Combinado 1', 32, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Combinado 1', 36, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -978,12 +1007,12 @@
                             <div class="plato-nombre">Combinado 2</div>
                             <div class="plato-desc">(Cebiche de pescado con chicharrón de pescado)</div>
                         </div>
-                        <div class="plato-precio">S/34</div>
+                        <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/combinado-2.png" alt="Combinado 2">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Combinado 2', 34, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Combinado 2', 40, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>  
                 <li class="plato-item">
                     <div class="plato-info">
@@ -991,12 +1020,12 @@
                             <div class="plato-nombre">Doble Marino</div>
                             <div class="plato-desc">(Cebiche de pescado / arroz con mariscos)</div>
                         </div>
-                        <div class="plato-precio">S/35</div>
+                        <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/doble-marino.png" alt="Doble Marino">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Doble Marino', 35, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Doble Marino', 38, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1017,12 +1046,12 @@
                             <div class="plato-nombre">Triple Marino 1</div>
                             <div class="plato-desc">(Cebiche, arroz con mariscos y chicharron de pota)</div>
                         </div>
-                        <div class="plato-precio">S/34</div>
+                        <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/triple-1.png" alt="Triple Marino 1">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Triple Marino 1', 34, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Triple Marino 1', 38, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1030,12 +1059,12 @@
                             <div class="plato-nombre">Triple Marino 2</div>
                             <div class="plato-desc">(Cebiche, arroz con mariscos y chicharron de pescado)</div>
                         </div>
-                        <div class="plato-precio">S/38</div>
+                        <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/triple-2.png" alt="Triple Marino 2">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Triple Marino 2', 38, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Triple Marino 2', 40, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1080,12 +1109,12 @@
                             <div class="plato-nombre">Ronda Marina 1</div>
                             <div class="plato-desc">(Causa de pulpa de cangrejo cebiche, tiradito de pescado, arroz c/mariscos y chicharron de pota)</div>
                         </div>
-                        <div class="plato-precio">S/61</div>
+                        <div class="plato-precio">S/68</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/ronda-1.png" alt="Ronda Marina 1">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Ronda Marina 1', 61, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Ronda Marina 1', 68, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1093,12 +1122,12 @@
                             <div class="plato-nombre">Ronda Marina 2</div>
                             <div class="plato-desc">(Causa de pulpa de cangrejo cebiche, tiradito de pescado, arroz c/mariscos y chicharron de pescado)</div>
                         </div>
-                        <div class="plato-precio">S/64</div>
+                        <div class="plato-precio">S/70</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/ronda-2.png" alt="Ronda Marina 2">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Ronda Marina 2', 64, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Ronda Marina 2', 70, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1143,12 +1172,12 @@
                             <div class="plato-nombre">Jalea Mixta</div>
                             <div class="plato-desc">(Pescado, pota, langostino, yuyo, yuca, sarsa de cebolla)</div>
                         </div>
-                        <div class="plato-precio">S/38</div>
+                        <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/jalea-mixta.png" alt="Jalea Mixta">        
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Jalea Mixta', 38)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Jalea Mixta', 40)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1156,12 +1185,12 @@
                             <div class="plato-nombre">Jalea de pescado</div>
                             <div class="plato-desc">(Pescado, langostino, yuyo, yuca, sarsa de cebolla)</div>
                         </div>
-                        <div class="plato-precio">S/40</div>
+                        <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/jalea-pescado.png" alt="Jalea de pescado">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Jalea de pescado', 40)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Jalea de pescado', 42)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1169,12 +1198,12 @@
                             <div class="plato-nombre">Chicharrón de pescado</div>
                             <div class="plato-desc">(Chicharrón de pescado, yucas fritas y de sarsa criolla)</div>
                         </div>
-                        <div class="plato-precio">S/34</div>
+                        <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/chicharron-pescado.png" alt="Chicharrón de pescado">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Chicharrón de pescado', 34)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Chicharrón de pescado', 40)">Agregar al pedido</button>
                 </li>
                 <!-- FIX: Se actualiza el precio del plato individual 'Chicharrón de pota' a S/38 con respaldo de imagen si no existe chicharron-pota.png -->
                 <li class="plato-item">
@@ -1189,6 +1218,18 @@
                         <img src="img/chicharron-pota.png" onerror="this.onerror=null; this.src='img/chicharron-pescado.png';" alt="Chicharrón de pota">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Chicharrón de pota', 38)">Agregar al pedido</button>
+                </li>
+                <li class="plato-item">
+                    <div class="plato-info">
+                        <div class="plato-texto">
+                            <div class="plato-nombre">Chicharrón de calamar</div>
+                        </div>
+                        <div class="plato-precio">S/50</div>
+                    </div>
+                    <div class="plato-imagen">
+                        <img src="img/chicharron-calamar.png" onerror="this.onerror=null; this.src='img/chicharron-pescado.png';" alt="Chicharrón de calamar">
+                    </div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Chicharrón de calamar', 50)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1220,12 +1261,12 @@
                             <div class="plato-nombre">Cabrilla dorada</div>
                             <div class="plato-desc">(Servido con arroz, yuca frita y sarsa criolla)</div>
                         </div>
-                        <div class="plato-precio">S/40</div>
+                        <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/cabrilla-dorada.jpg" alt="Cabrilla dorada">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Cabrilla dorada', 40)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Cabrilla dorada', 42)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1246,12 +1287,12 @@
                             <div class="plato-nombre">Cabrilla al ajillo</div>
                             <div class="plato-desc">(Servido con arroz, yuca frita)</div>
                         </div>
-                        <div class="plato-precio">S/42</div>
+                        <div class="plato-precio">S/45</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/cabrilla-ajillo.png" alt="Cabrilla al ajillo">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Cabrilla al ajillo', 42)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Cabrilla al ajillo', 45)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1259,12 +1300,24 @@
                             <div class="plato-nombre">Cabrilla a lo macho</div>
                             <div class="plato-desc">(Servido con arroz, yuca frita)</div>
                         </div>
-                        <div class="plato-precio">S/48</div>
+                        <div class="plato-precio">S/50</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/cabrilla-lo-macho.png" alt="Cabrilla a lo macho">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Cabrilla a lo macho', 48)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Cabrilla a lo macho', 50)">Agregar al pedido</button>
+                </li>
+                <li class="plato-item">
+                    <div class="plato-info">
+                        <div class="plato-texto">
+                            <div class="plato-nombre">Sudado de cabrilla</div>
+                        </div>
+                        <div class="plato-precio">S/50</div>
+                    </div>
+                    <div class="plato-imagen">
+                        <img src="img/sudado-cabrilla.png" onerror="this.onerror=null; this.src='img/sudado-filete.png';" alt="Sudado de cabrilla">
+                    </div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Sudado de cabrilla', 50)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1272,12 +1325,12 @@
                             <div class="plato-nombre">Trucha dorada</div>
                             <div class="plato-desc">(Servido con arroz, yuca frita y sarsa criolla)</div>
                         </div>
-                        <div class="plato-precio">S/30</div>
+                        <div class="plato-precio">S/32</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/trucha-dorada.png" alt="Trucha dorada">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Trucha dorada', 30)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Trucha dorada', 32)">Agregar al pedido</button>
                 </li>
             </ul>
             <div style="text-align: center;">
@@ -1295,48 +1348,48 @@
                         <div class="plato-texto">
                             <div class="plato-nombre">Parihuela</div>
                         </div>
-                        <div class="plato-precio">S/35</div>
+                        <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/parihuela.png" alt="Parihuela">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Parihuela', 35)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Parihuela', 40)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Chupe de pescado</div>
                         </div>
-                        <div class="plato-precio">S/34</div>
+                        <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/chupe-pescado.png" alt="Chupe de pescado">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Chupe de pescado', 34)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Chupe de pescado', 38)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Chupe de langostinos</div>
                         </div>
-                        <div class="plato-precio">S/36</div>
+                        <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/chupe-langostino.png" alt="Chupe de langostinos">        
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Chupe de langostinos', 36)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Chupe de langostinos', 38)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Sudado de pescado filete</div>
                         </div>
-                        <div class="plato-precio">S/35</div>
+                        <div class="plato-precio">S/40</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/sudado-filete.png" alt="Sudado de pescado filete">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Sudado de pescado filete', 35)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Sudado de pescado filete', 40)">Agregar al pedido</button>
                 </li>
             </ul>
             <div style="text-align: center;">
@@ -1354,204 +1407,204 @@
                         <div class="plato-texto">
                             <div class="plato-nombre">Arroz con mariscos</div>
                         </div>
-                        <div class="plato-precio">S/32</div>
+                        <div class="plato-precio">S/35</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/arroz-mariscos.png" alt="Arroz con mariscos">      
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz con mariscos', 32)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz con mariscos', 35)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Arroz con langostinos</div>
                         </div>
-                        <div class="plato-precio">S/36</div>
+                        <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/arroz-langostinos.png" alt="Arroz con langostinos">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz con langostinos', 36)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz con langostinos', 38)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Arroz chaufa de mariscos</div>
                         </div>
-                        <div class="plato-precio">S/32</div>
+                        <div class="plato-precio">S/35</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/chaufa-mariscos.png" alt="Arroz chaufa de mariscos">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de mariscos', 32)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de mariscos', 35)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Arroz chaufa de pollo</div>
                         </div>
-                        <div class="plato-precio">S/28</div>
+                        <div class="plato-precio">S/30</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/chaufa-pollo.png" alt="Arroz chaufa de pollo">
                     </div>          
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de pollo', 28)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de pollo', 30)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Arroz chaufa de carne</div>
                         </div>
-                        <div class="plato-precio">S/28</div>
+                        <div class="plato-precio">S/30</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/chaufa-carne.png" alt="Arroz chaufa de carne">
                     </div>          
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de carne', 28)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de carne', 30)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Arroz chaufa de pescado</div>
                         </div>
-                        <div class="plato-precio">S/30</div>
+                        <div class="plato-precio">S/35</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/chaufa-pescado.jpg" alt="Arroz chaufa de pescado">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de pescado', 30)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Arroz chaufa de pescado', 35)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Picante de langostinos</div>
                         </div>
-                        <div class="plato-precio">S/40</div>
+                        <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/picante-langostinos.png" alt="Picante de langostinos">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Picante de langostinos', 40)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Picante de langostinos', 42)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Pescado a lo macho</div>
                         </div>
-                        <div class="plato-precio">S/38</div>
+                        <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/pescado-lo-macho.jpg" alt="Pescado a lo macho">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Pescado a lo macho', 38)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Pescado a lo macho', 42)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Filete en salsa de langostinos</div>
                         </div>
-                        <div class="plato-precio">S/38</div>
+                        <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/filete-salsa.png" alt="Filete en salsa de langostinos">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Filete en salsa de langostinos', 38)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Filete en salsa de langostinos', 42)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Filete de pescado a la plancha /o frito</div>
                         </div>
-                        <div class="plato-precio">S/30</div>
+                        <div class="plato-precio">S/32</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/filete-plancha.png" alt="Filete de pescado">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Filete de pescado', 30, ['Plancha', 'Frito'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Filete de pescado', 32, ['Plancha', 'Frito'])">Agregar al pedido</button>
                     </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Saltado de (Cuadril / Pollo)</div>
                         </div>
-                        <div class="plato-precio">S/30</div>
+                        <div class="plato-precio">S/32</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/saltado.png" alt="Saltado">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Saltado', 30, ['Cuadril', 'Pollo'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Saltado', 32, ['Cuadril', 'Pollo'])">Agregar al pedido</button>
                 </li>        
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Lomo fino saltado</div>
                         </div>
-                        <div class="plato-precio">S/40</div>
+                        <div class="plato-precio">S/45</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/lomo-saltado.png" alt="Lomo fino saltado">   
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Lomo fino saltado', 40)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Lomo fino saltado', 45)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Bisteck a lo pobre</div>
                         </div>
-                        <div class="plato-precio">S/36</div>
+                        <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/bisteck.png" alt="Bisteck a lo pobre">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Bisteck a lo pobre', 36)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Bisteck a lo pobre', 38)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Pollo a la plancha con arroz y papas fritas</div>
                         </div>
-                        <div class="plato-precio">S/30</div>
+                        <div class="plato-precio">S/32</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/pollo-plancha.png" alt="Pollo a la plancha">
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Pollo a la plancha con arroz y papas fritas', 30)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Pollo a la plancha con arroz y papas fritas', 32)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Fetuccini a la huancaina c/ ( Cuadril / pollo )</div>
                         </div>
-                        <div class="plato-precio">S/35</div>
+                        <div class="plato-precio">S/38</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/fetuccini-huancaina.png" alt="Fetuccini a la huancaina">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Fetuccini a la huancaina con', 35, ['Cuadril', 'Pollo'])">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalPersonalizacion('Fetuccini a la huancaina con', 38, ['Cuadril', 'Pollo'])">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Fetuccini a la huancaina c/ lomo fino saltado</div>
                         </div>
-                        <div class="plato-precio">S/40</div>
+                        <div class="plato-precio">S/46</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/fetuccini-lomo.png" alt="Fetuccini a la huancaina con lomo">
                     </div>
-                      <button class="btn-agregar" onclick="agregarAlCarrito('Fetuccini a la huancaina con lomo fino', 40)">Agregar al pedido</button>
+                      <button class="btn-agregar" onclick="agregarAlCarrito('Fetuccini a la huancaina con lomo fino', 46)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
                         <div class="plato-texto">
                             <div class="plato-nombre">Fetuccini con Langostinos</div>
                         </div>
-                        <div class="plato-precio">S/34</div>
+                        <div class="plato-precio">S/36</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/fetuccini-langos.png" alt="Fetuccini con Langostinos">        
                     </div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('Fetuccini con Langostinos', 34)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Fetuccini con Langostinos', 36)">Agregar al pedido</button>
                 </li>
             </ul>
             <div style="text-align: center;">
@@ -1599,6 +1652,18 @@
                         <img src="img/choclo.png" alt="Choclo">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Choclo', 6)">Agregar al pedido</button>
+                </li>
+                <li class="plato-item">
+                    <div class="plato-info">
+                        <div class="plato-texto">
+                            <div class="plato-nombre">Camote sancochado</div>
+                        </div>
+                        <div class="plato-precio">S/6</div>
+                    </div>
+                    <div class="plato-imagen">
+                        <img src="img/camote.png" onerror="this.onerror=null; this.src='img/btn-guarniciones.png';" alt="Camote sancochado">
+                    </div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Camote sancochado', 6)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1674,6 +1739,30 @@
                     <div style="display: flex; gap: 10px; margin-top: 10px;">
                         <button class="btn-agregar" onclick="agregarAlCarrito('Chicha Morada - Litro', 18)">Litro</button>
                         <button class="btn-agregar" onclick="agregarAlCarrito('Chicha Morada - Copa', 9)">Copa</button>
+                    </div>
+                </li>
+                <li class="plato-item">
+                    <div class="plato-info">
+                        <div class="plato-texto">
+                            <div class="plato-nombre">Chicha morada Frozen</div>
+                        </div>
+                        <div class="precio-doble">
+                            <div class="precio-opcion">
+                                <span class="precio-tipo">Litro</span>
+                                <span class="precio-valor">S/20</span>
+                            </div>
+                            <div class="precio-opcion">
+                                <span class="precio-tipo">Copa (500ml)</span>
+                                <span class="precio-valor">S/10</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plato-imagen">
+                        <img src="img/chicha-frozen.png" onerror="this.onerror=null; this.src='img/chicha.png';" alt="Chicha morada Frozen">
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button class="btn-agregar" onclick="agregarAlCarrito('Chicha morada Frozen - Litro', 20)">Litro</button>
+                        <button class="btn-agregar" onclick="agregarAlCarrito('Chicha morada Frozen - Copa', 10)">Copa</button>
                     </div>
                 </li>
                 <li class="plato-item">
@@ -1775,6 +1864,45 @@
                         <button class="btn-agregar" onclick="agregarAlCarrito('Maracuyá Frozen - Litro', 20)">Litro</button>
                         <button class="btn-agregar" onclick="agregarAlCarrito('Maracuyá Frozen - Copa', 10)">Copa</button>
                     </div>
+                </li>
+                <li class="plato-item">
+                    <div class="plato-info">
+                        <div class="plato-texto">
+                            <div class="plato-nombre">Inka / Coca personal</div>
+                        </div>
+                        <div class="plato-precio">S/7</div>
+                    </div>
+                    <div class="plato-imagen">
+                        <img src="img/inka-coca.png" onerror="this.onerror=null; this.src='img/btn-bebidas.png';" alt="Inka / Coca personal">
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button class="btn-agregar" onclick="agregarAlCarrito('Inka Kola Personal', 7)">Inka Kola</button>
+                        <button class="btn-agregar" onclick="agregarAlCarrito('Coca-Cola Personal', 7)">Coca-Cola</button>
+                    </div>
+                </li>
+                <li class="plato-item">
+                    <div class="plato-info">
+                        <div class="plato-texto">
+                            <div class="plato-nombre">Gaseosa 1.5 lt.</div>
+                        </div>
+                        <div class="plato-precio">S/14</div>
+                    </div>
+                    <div class="plato-imagen">
+                        <img src="img/gaseosa-1-5.png" onerror="this.onerror=null; this.src='img/btn-bebidas.png';" alt="Gaseosa 1.5 lt.">
+                    </div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Gaseosa 1.5 lt.', 14)">Agregar al pedido</button>
+                </li>
+                <li class="plato-item">
+                    <div class="plato-info">
+                        <div class="plato-texto">
+                            <div class="plato-nombre">Agua mineral</div>
+                        </div>
+                        <div class="plato-precio">S/7</div>
+                    </div>
+                    <div class="plato-imagen">
+                        <img src="img/agua-mineral.png" onerror="this.onerror=null; this.src='img/btn-bebidas.png';" alt="Agua mineral">
+                    </div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Agua mineral', 7)">Agregar al pedido</button>
                 </li>
             </ul>
             <div style="text-align: center;">
@@ -1932,7 +2060,9 @@
                 'jalea': 'img/jalea-mixta.png',
                 // FIX: Imagen de Chicharrón de pota (con fallback a pescado si no existe)
                 'chicharrón de pota': 'img/chicharron-pota.png',
+                'chicharrón de calamar': 'img/chicharron-pescado.png',
                 'chicharrón': 'img/chicharron-pescado.png',
+                'sudado de cabrilla': 'img/sudado-filete.png',
                 'cabrilla': 'img/cabrilla-dorada.jpg',
                 'trucha': 'img/trucha-dorada.png',
                 'parihuela': 'img/parihuela.png',
@@ -1951,12 +2081,17 @@
                 'arroz': 'img/arroz-porcion.png',
                 'chifles': 'img/chifles.png',
                 'choclo': 'img/choclo.png',
+                'camote': 'img/btn-guarniciones.png',
                 'canchita': 'img/canchita.png',
                 'yucas': 'img/yucas.png',
                 'yuyo': 'img/yuyo.png',
                 'chicha': 'img/chicha.png',
                 'limonada': 'img/limonada.png',
-                'maracuyá': 'img/maracuya.png'
+                'maracuyá': 'img/maracuya.png',
+                'inka': 'img/btn-bebidas.png',
+                'coca': 'img/btn-bebidas.png',
+                'gaseosa': 'img/btn-bebidas.png',
+                'agua': 'img/btn-bebidas.png'
             };
             const nombreLimpio = nombre.toLowerCase();
             for (const [key, value] of Object.entries(imagenes)) {
@@ -2050,13 +2185,18 @@
                     item.nombre.includes('Chifles') || 
                     item.nombre.includes('Choclo') || 
                     item.nombre.includes('Canchita') ||
-                    item.nombre.includes('Yucas')
+                    item.nombre.includes('Yucas') ||
+                    item.nombre.includes('Camote')
                 );
                 
                 const tieneBebidas = carrito.some(item => 
                     item.nombre.includes('Chicha') || 
                     item.nombre.includes('Limonada') || 
-                    item.nombre.includes('Maracuyá')
+                    item.nombre.includes('Maracuyá') ||
+                    item.nombre.includes('Inka') ||
+                    item.nombre.includes('Coca') ||
+                    item.nombre.includes('Gaseosa') ||
+                    item.nombre.includes('Agua')
                 );
                 
                 if (!tieneAcompañamientos || !tieneBebidas) {
@@ -2727,3 +2867,4 @@
     </script>
 </body>
 </html>
+```
