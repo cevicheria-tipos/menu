@@ -1,32 +1,3 @@
-Created carta-actualizada.html
-Ran validate updated menu prices and items · Exited with code 1
-Ran run price consistency verification script · Exited with code 1
-Ran verify prices in PowerShell · Exited with code 1
-Ran verify beverages and JS syntax
-Ran clean temporary JS check file
-
-Aquí tienes tu carta actualizada para delivery/para llevar (sin **cervezas** ni **aperitivos**, y sin **Chupe de camarones** por estar tachado). También guardé una copia lista en [carta-actualizada.html](file:///C:/Users/JJ415/.gemini/antigravity/brain/c78f43ff-487d-4bd9-8aad-43ff24c0ca20/scratch/carta-actualizada.html).
-
-### Resumen de cambios aplicados
-- **Precios actualizados** (tanto en la vista `S/` como en el `onclick` que suma al carrito):
-  - **Entradas:** Causa de pulpa de cangrejo (`S/30`), Causa de langostinos (`S/30`), Causa acebichada (`S/35`), Causa de pollo (`S/25`).
-  - **Cebiches:** Cebiche de pescado (`S/38`), Cebiche mixto (`S/42`), Cebiche de conchas negras (`S/40`), Cebiche clásico (`S/50`), Tiradito de pescado (`S/36`).
-  - **Combinaciones y Rondas:** Combinado 1 (`S/36`), Combinado 2 (`S/40`), Doble Marino (`S/38`), Triple Marino 1 (`S/38`), Triple Marino 2 (`S/40`), Ronda Marina 1 (`S/68`), Ronda Marina 2 (`S/70`).
-  - **Chicharrones y Pescados Enteros:** Jalea Mixta (`S/40`), Jalea de pescado (`S/42`), Chicharrón de pescado (`S/40`), Cabrilla dorada (`S/42`), Cabrilla al ajillo (`S/45`), Cabrilla a lo macho (`S/50`), Trucha dorada (`S/32`).
-  - **Sopas y Sudados:** Parihuela (`S/40`), Chupe de pescado (`S/38`), Chupe de langostinos (`S/38`), Sudado de pescado filete (`S/40`).
-  - **Platos de Fondo:** Arroz con mariscos (`S/35`), Arroz con langostinos (`S/38`), Arroz chaufa de mariscos (`S/35`), Arroz chaufa de pollo/carne (`S/30`), Arroz chaufa de pescado (`S/35`), Picante de langostinos (`S/42`), Pescado a lo macho (`S/42`), Filete en salsa de langostinos (`S/42`), Filete de pescado a la plancha/frito (`S/32`), Saltado de Cuadril/Pollo (`S/32`), Lomo fino saltado (`S/45`), Bisteck a lo pobre (`S/38`), Pollo a la plancha (`S/32`), Fetuccini a la huancaina c/ Cuadril/pollo (`S/38`), Fetuccini a la huancaina c/ lomo fino (`S/46`), Fetuccini con Langostinos (`S/36`).
-- **Productos nuevos agregados** (con imagen de respaldo `onerror` para que no se rompa si aún no subes su foto):
-  - **Chicharrones:** `Chicharrón de calamar` (`S/50`)
-  - **Pescados Enteros:** `Sudado de cabrilla` (`S/50`)
-  - **Guarniciones:** `Camote sancochado` (`S/6`)
-  - **Bebidas:** `Chicha morada Frozen` (Litro `S/20` / Copa `S/10`), `Inka / Coca personal` (`S/7` con botones separados para Inka Kola y Coca-Cola), `Gaseosa 1.5 lt.` (`S/14`), `Agua mineral` (`S/7`).
-  - También actualicé `obtenerImagenPlato()` y `mostrarSugerencias()` en el `<script>` para reconocer los nuevos productos.
-- **Puntos a revisar (no aparecían en la lista nueva):**
-  - Se mantuvieron con su precio anterior: `Doble Marino 2` (`S/42`), `Triple Marino 3` (`S/38`), `Triple Marino 4` (`S/42`), `Ronda Marina 3` (`S/66`), `Ronda Marina 4` (`S/69`) y `Yuyo frito / sancochado` (`S/6`). Avísame si deseas cambiarles el precio o quitarlos (nota que `Triple Marino 3` quedó en `S/38`, igual que `Triple Marino 1`).
-
----
-
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -2867,4 +2838,3 @@ Aquí tienes tu carta actualizada para delivery/para llevar (sin **cervezas** ni
     </script>
 </body>
 </html>
-```
