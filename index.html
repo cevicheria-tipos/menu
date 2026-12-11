@@ -1021,6 +1021,18 @@
                     </div>
                     <button class="btn-agregar" onclick="abrirModalPersonalizacion('Leche de tigre', 16, ['Sin ají', 'Poco ají', 'Picante'])">Agregar al pedido</button>
                 </li>
+                <li class="plato-item">
+                    <div class="plato-info">
+                        <div class="plato-texto">
+                            <div class="plato-nombre">Chilcano</div>
+                        </div>
+                        <div class="plato-precio">S/18</div>
+                    </div>
+                    <div class="plato-imagen">
+                        <img src="img/chilcano.png" onerror="this.onerror=null; this.src='img/btn-sopas.png';" alt="Chilcano" loading="lazy">
+                    </div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Chilcano', 18)">Agregar al pedido</button>
+                </li>
             </ul>
             <div style="text-align: center;">
                 <button class="btn btn-regresar" onclick="mostrarPantalla('menu')">Volver al Menú</button>
@@ -1150,12 +1162,25 @@
                             <div class="plato-nombre">Doble Marino 2</div>
                             <div class="plato-desc">(Cebiche de pescado / Chaufa con mariscos o pescado )</div>
                         </div>
-                        <div class="plato-precio">S/42</div>
+                        <div class="plato-precio">S/46</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/doble-marino-2.png" alt="Doble Marino 2" loading="lazy">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Doble Marino 2', 42)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Doble Marino 2', 46)">Agregar al pedido</button>
+                </li>
+                <li class="plato-item">
+                    <div class="plato-info">
+                        <div class="plato-texto">
+                            <div class="plato-nombre">Doble 3</div>
+                            <div class="plato-desc">(Arroz con mariscos y chicharrón de pescado)</div>
+                        </div>
+                        <div class="plato-precio">S/38</div>
+                    </div>
+                    <div class="plato-imagen">
+                        <img src="img/doble-3.png" onerror="this.onerror=null; this.src='img/arroz-mariscos.png';" alt="Doble 3" loading="lazy">
+                    </div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Doble 3', 38)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1189,12 +1214,12 @@
                             <div class="plato-nombre">Triple Marino 3</div>
                             <div class="plato-desc">(Cebiche, chaufa de pescado/mariscos y chicharron de pota)</div>
                         </div>
-                        <div class="plato-precio">S/38</div>
+                        <div class="plato-precio">S/42</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/triple-3.png" alt="Triple Marino 3" loading="lazy">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Triple Marino 3', 38)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Triple Marino 3', 42)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1202,12 +1227,12 @@
                             <div class="plato-nombre">Triple Marino 4</div>
                             <div class="plato-desc">(Cebiche, chaufa de pescado/mariscos y chicharron de pescado)</div>
                         </div>
-                        <div class="plato-precio">S/42</div>
+                        <div class="plato-precio">S/50</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/triple-4.png" alt="Triple Marino 4" loading="lazy">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Triple Marino 4', 42)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Triple Marino 4', 50)">Agregar al pedido</button>
                 </li>
             </ul>
             <div style="text-align: center;">
@@ -1252,12 +1277,12 @@
                             <div class="plato-nombre">Ronda Marina 3</div>
                             <div class="plato-desc">(Causa de pulpa de cangrejo cebiche, tiradito de pescado, arroz chaufa c/mariscos y chicharron de pota)</div>
                         </div>
-                        <div class="plato-precio">S/66</div>
+                        <div class="plato-precio">S/76</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/ronda-3.png" alt="Ronda Marina 3" loading="lazy">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Ronda Marina 3', 66)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Ronda Marina 3', 76)">Agregar al pedido</button>
                 </li>
                 <li class="plato-item">
                     <div class="plato-info">
@@ -1265,12 +1290,12 @@
                             <div class="plato-nombre">Ronda Marina 4</div>
                             <div class="plato-desc">(Causa de pulpa de cangrejo, cebiche, chaufa de pescado/mariscos y chicharron de pescado)</div>
                         </div>
-                        <div class="plato-precio">S/69</div>
+                        <div class="plato-precio">S/78</div>
                     </div>
                     <div class="plato-imagen">
                         <img src="img/ronda-4.png" alt="Ronda Marina 4" loading="lazy">
                     </div>
-                    <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Ronda Marina 4', 69)">Agregar al pedido</button>
+                    <button class="btn-agregar" onclick="abrirModalCombinadoMarino('Ronda Marina 4', 78)">Agregar al pedido</button>
                 </li>
             </ul>
             <div style="text-align: center;">
@@ -1507,6 +1532,18 @@
                         <img src="img/sudado-filete.png" alt="Sudado de pescado filete" loading="lazy">
                     </div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('Sudado de pescado filete', 40)">Agregar al pedido</button>
+                </li>
+                <li class="plato-item">
+                    <div class="plato-info">
+                        <div class="plato-texto">
+                            <div class="plato-nombre">Chilcano</div>
+                        </div>
+                        <div class="plato-precio">S/18</div>
+                    </div>
+                    <div class="plato-imagen">
+                        <img src="img/chilcano.png" onerror="this.onerror=null; this.src='img/btn-sopas.png';" alt="Chilcano" loading="lazy">
+                    </div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('Chilcano', 18)">Agregar al pedido</button>
                 </li>
             </ul>
             <div style="text-align: center;">
@@ -2197,6 +2234,7 @@
                 'combinado 1': 'img/combinado-1.png',
                 'combinado 2': 'img/combinado-2.png',
                 'doble marino': 'img/doble-marino.png',
+                'doble 3': 'img/doble-3.png',
                 'triple marino 1': 'img/triple-1.png',
                 'triple marino 2': 'img/triple-2.png',
                 'triple marino 3': 'img/triple-3.png',
@@ -2214,6 +2252,7 @@
                 'cabrilla': 'img/cabrilla-dorada.jpg',
                 'trucha': 'img/trucha-dorada.png',
                 'parihuela': 'img/parihuela.png',
+                'chilcano': 'img/chilcano.png',
                 'chupe': 'img/chupe-pescado.png',
                 'sudado': 'img/sudado-filete.png',
                 'arroz con mariscos': 'img/arroz-mariscos.png',

@@ -295,7 +295,8 @@
                 { nombre: "Causa de Pollo", precio: 25, img: "img/causa-pollo.png"},
                 { nombre: "Poderoso", precio: 18, img: "img/poderoso.png"},
                 { nombre: "Leche de Pantera", precio: 18, img: "img/leche-pantera.png"},
-                { nombre: "Leche de Tigre", precio: 16, img: "img/leche-tigre.png"}
+                { nombre: "Leche de Tigre", precio: 16, img: "img/leche-tigre.png"},
+                { nombre: "Chilcano", precio: 18, img: "img/chilcano.png", fallback: "img/btn-sopas.png" }
             ],
             cebiches: [
                 { nombre: "Cebiche de Pescado", precio: 38, img: "img/cebiche-pescado.png"},
@@ -308,17 +309,18 @@
                 { nombre: "Combinado 1", precio: 36, img: "img/combinado-1.png", desc: "Cebiche + Chicharrón de Pota." },
                 { nombre: "Combinado 2", precio: 40, img: "img/combinado-2.png", desc: "Cebiche + Chicharrón de Pescado." },
                 { nombre: "Doble Marino", precio: 38, img: "img/doble-marino.png", desc: "Cebiche + Arroz con Mariscos." },
-                { nombre: "Doble Marino 2", precio: 42, img: "img/doble-marino-2.png", desc: "Cebiche + Chaufa (Pescado o Mariscos)." },
+                { nombre: "Doble Marino 2", precio: 46, img: "img/doble-marino-2.png", desc: "Cebiche + Chaufa (Pescado o Mariscos)." },
+                { nombre: "Doble 3", precio: 38, img: "img/doble-3.png", fallback: "img/arroz-mariscos.png", desc: "Arroz con mariscos y chicharrón de pescado." },
                 { nombre: "Triple Marino 1", precio: 38, img: "img/triple-1.png", desc: "Cebiche + Arroz Mariscos + Chicharrón Pota." },
                 { nombre: "Triple Marino 2", precio: 40, img: "img/triple-2.png", desc: "Cebiche + Arroz Mariscos + Chicharrón Pescado." },
-                { nombre: "Triple Marino 3", precio: 38, img: "img/triple-3.png", desc: "Cebiche + Chaufa (Pes/Mar) + Chicharrón Pota." },
-                { nombre: "Triple Marino 4", precio: 42, img: "img/triple-4.png", desc: "Cebiche + Chaufa (Pes/Mar) + Chicharrón Pescado." }
+                { nombre: "Triple Marino 3", precio: 42, img: "img/triple-3.png", desc: "Cebiche + Chaufa (Pes/Mar) + Chicharrón Pota." },
+                { nombre: "Triple Marino 4", precio: 50, img: "img/triple-4.png", desc: "Cebiche + Chaufa (Pes/Mar) + Chicharrón Pescado." }
             ],
             rondas: [
                 { nombre: "Ronda Marina 1", precio: 68, img: "img/ronda-1.png", desc: "(Causa de pulpa de cangrejo, cebiche, tiradito de pescado, arroz c/mariscos y chicharron de pota)" },
                 { nombre: "Ronda Marina 2", precio: 70, img: "img/ronda-2.png", desc: "(Causa de pulpa de cangrejo, cebiche, tiradito de pescado, arroz c/mariscos y chicharron de pescado)" },
-                { nombre: "Ronda Marina 3", precio: 66, img: "img/ronda-3.png", desc: "(Causa de pulpa de cangrejo, cebiche, tiradito de pescado, chaufa de pescado/mariscos y chicharron de pota)" },
-                { nombre: "Ronda Marina 4", precio: 69, img: "img/ronda-4.png", desc: "(Causa de pulpa de cangrejo, cebiche, tiradito de pescado, chaufa de pescado/mariscos y chicharron de pescado)" }
+                { nombre: "Ronda Marina 3", precio: 76, img: "img/ronda-3.png", desc: "(Causa de pulpa de cangrejo, cebiche, tiradito de pescado, chaufa de pescado/mariscos y chicharron de pota)" },
+                { nombre: "Ronda Marina 4", precio: 78, img: "img/ronda-4.png", desc: "(Causa de pulpa de cangrejo, cebiche, tiradito de pescado, chaufa de pescado/mariscos y chicharron de pescado)" }
             ],
             chicharrones: [
                 { nombre: "Jalea Mixta", precio: 40, img: "img/jalea-mixta.png", desc: "(Pescado, pota, langostino, yuyo, yuca, sarsa de cebolla)" },
@@ -337,7 +339,8 @@
                 { nombre: "Parihuela", precio: 40, img: "img/parihuela.png"},
                 { nombre: "Chupe de Pescado", precio: 38, img: "img/chupe-pescado.png" },
                 { nombre: "Chupe de Langostinos", precio: 38, img: "img/chupe-langostino.png" },
-                { nombre: "Sudado de Filete", precio: 40, img: "img/sudado-filete.png" }
+                { nombre: "Sudado de Filete", precio: 40, img: "img/sudado-filete.png" },
+                { nombre: "Chilcano", precio: 18, img: "img/chilcano.png", fallback: "img/btn-sopas.png" }
             ],
             fondos: [
                 { nombre: "Arroz con Mariscos", precio: 35, img: "img/arroz-mariscos.png"},
@@ -482,7 +485,7 @@
                     card.className = 'plato-card';
                     card.innerHTML = `
                         <div class="plato-img-container">
-                            <img src="${plato.img}" onerror="this.src='https://via.placeholder.com/150?text=Plato'">
+                            <img src="${plato.img}" onerror="this.onerror=null; this.src='${plato.fallback || 'https://via.placeholder.com/150?text=Plato'}'">
                         </div>
                         <div class="plato-info">
                             <div class="plato-nombre">${plato.nombre}</div>
